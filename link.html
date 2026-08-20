@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git and GitHub Setup</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #24292f;
+        }
+
+        h2 {
+            color: #0969da;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        p, li {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .command {
+            background-color: #1f2328;
+            color: #ffffff;
+            padding: 15px;
+            margin: 10px 0 20px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background-color: #0969da;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background-color: #0558b5;
+        }
+
+        .result {
+            background-color: #e7f6e7;
+            border-left: 5px solid #2da44e;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: block;
+            margin: 25px auto 10px;
+            padding: 12px 25px;
+            background-color: #24292f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #000000;
+        }
+
+        #message {
+            text-align: center;
+            color: #2da44e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Introduction to Git and GitHub</h1>
+
+    <h2>Aim</h2>
+    <p>
+        To install and configure Git on a local machine, create a GitHub
+        account, and generate a Personal Access Token for secure authentication.
+    </p>
+
+    <h2>1. Check Git Installation</h2>
+    <p>After installing Git, verify the installation using:</p>
+
+    <div class="command">
+        <code>git --version</code>
+        <button class="copy-btn" onclick="copyCommand('git --version')">
+            Copy
+        </button>
+    </div>
+
+    <h2>2. Configure Git Username</h2>
+    <p>Set the username that will be associated with your Git commits:</p>
+
+    <div class="command">
+        <code>git config --global user.name "Your Name"</code>
+        <button class="copy-btn"
+            onclick="copyCommand('git config --global user.name &quot;Your Name&quot;')">
+            Copy
+        </button>
+    </div>
+
+    <h2>3. Configure Git Email</h2>
+    <p>Set the email address associated with your Git commits:</p>
+
+    <div class="command">
+        <code>git config --global user.email "your-email@example.com"</code>
+        <button class="copy-btn"
+            onclick="copyCommand('git config --global user.email &quot;your-email@example.com&quot;')">
+            Copy
+        </button>
+    </div>
+
+    <h2>4. Verify Git Configuration</h2>
+
+    <div class="command">
+        <code>git config --global --list</code>
+        <button class="copy-btn"
+            onclick="copyCommand('git config --global --list')">
+            Copy
+        </button>
+    </div>
+
+    <h2>5. Create GitHub Account</h2>
+    <ol>
+        <li>Open GitHub in a web browser.</li>
+        <li>Click <b>Sign up</b>.</li>
+        <li>Enter your email address and create a password.</li>
+        <li>Choose a GitHub username.</li>
+        <li>Complete the verification process.</li>
+        <li>Log in to your GitHub account.</li>
+    </ol>
+
+    <h2>6. Generate Personal Access Token</h2>
+    <ol>
+        <li>Log in to GitHub.</li>
+        <li>Open <b>Settings</b>.</li>
+        <li>Go to <b>Developer settings</b>.</li>
+        <li>Select <b>Personal access tokens</b>.</li>
+        <li>Create a new token.</li>
+        <li>Set the required permissions and expiration.</li>
+        <li>Generate the token.</li>
+        <li>Copy and store the token securely.</li>
+    </ol>
+
+    <p>
+        <b>Important:</b> Never share your Personal Access Token or upload it
+        to a public repository.
+    </p>
+
+    <button class="btn" onclick="showResult()">
+        Complete Setup
+    </button>
+
+    <p id="message"></p>
+
+    <div class="result">
+        <b>Result:</b>
+        Git was installed and configured successfully, a GitHub account was
+        created, and a Personal Access Token was generated for secure
+        authentication.
+    </div>
+
+</div>
+
+<script>
+    function copyCommand(command) {
+        navigator.clipboard.writeText(command);
+
+        alert("Command copied to clipboard!");
+    }
+
+    function showResult() {
+        document.getElementById("message").innerHTML =
+            "Git and GitHub setup completed successfully!";
+    }
+</script>
+
+</body>
+</html>
